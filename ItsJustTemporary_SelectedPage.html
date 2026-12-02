@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#000}</style>
+  <title>ItsJustTemporary — Selected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the page: if Google Fonts is slow or blocked
+       (e.g. some countries / school networks), the site still shows right away. -->
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Noto+Sans+Thai:wght@300..600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Noto+Sans+Thai:wght@300..600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="Home"></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <nav class="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="work.html">All Work</a>
+    <a href="about.html" data-text="About Me">About Me</a>
+    <!-- Contact page hidden for now: put this line back to show it again -->
+    <!-- <a href="contact.html">Contact</a> -->
+  </nav>
+
+  <!-- Selected work page: project-three (content comes from js/data.js) -->
+  <main class="detail" id="detail" data-project="project-three" data-selected></main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

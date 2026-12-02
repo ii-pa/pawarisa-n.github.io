@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#000}</style>
+  <title>Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the page: if Google Fonts is slow or blocked
+       (e.g. some countries / school networks), the site still shows right away. -->
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Noto+Sans+Thai:wght@300..600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Noto+Sans+Thai:wght@300..600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="Home"></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <nav class="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="work.html">All Work</a>
+    <a href="about.html" data-text="About Me">About Me</a>
+    <!-- Contact page hidden for now: put this line back to show it again -->
+    <!-- <a href="contact.html">Contact</a> -->
+  </nav>
+
+  <main class="contact-page">
+    <div class="contact-intro reveal">
+      <h1>Contact</h1>
+      <p>For collaborations, commissions or just to say hello, please leave a message here.</p>
+    </div>
+
+    <!-- The message is sent to the email address set in js/data.js (SITE.email) -->
+    <form class="contact-form reveal" id="contact-form" novalidate>
+      <label class="field">
+        <span>Name</span>
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>Subject</span>
+        <input type="text" name="subject">
+      </label>
+      <label class="field">
+        <span>Message</span>
+        <textarea name="message" rows="6" required placeholder="Type here…"></textarea>
+      </label>
+
+      <div class="form-foot">
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <button type="submit" class="send-btn">Send →</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

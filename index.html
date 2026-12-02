@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#000}</style>
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the page: if Google Fonts is slow or blocked
+       (e.g. some countries / school networks), the site still shows right away. -->
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Noto+Sans+Thai:wght@300..600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Noto+Sans+Thai:wght@300..600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="Home"></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <nav class="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="work.html" data-text="All Work">All Work</a>
+    <a href="about.html" data-text="About Me">About Me</a>
+    <!-- Contact page hidden for now: put this line back to show it again -->
+    <!-- <a href="contact.html">Contact</a> -->
+  </nav>
+
+  <!-- 1. Hero -->
+  <section class="hero">
+    <!-- Background video (first screen) -->
+    <video class="hero-bg" src="images/Ink_31_Assignment2-web.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    <img class="hero-logo" src="images/logo.png" alt="Logo">
+  </section>
+
+  <!-- 2. Statement (introduction) (linked words → all work) -->
+  <section class="statement">
+    <canvas class="cursor-noise" aria-hidden="true"></canvas>
+    <p class="reveal reveal-slow">
+      Pawarisa Naphanuruk is a multidisciplinary designer based in Bangkok, Thailand, who primarily
+      explores <a href="work.html#moving-image"><span data-text="moving">moving</span> <span data-text="images">images</span> <span data-text="and">and</span> <span data-text="3D">3D</span> <span data-text="building">building</span></a> techniques
+      to create diverse forms of <a href="work.html#motion"><span data-text="visual">visual</span> <span data-text="motion">motion</span></a>. Her work often derives from
+      different perspectives on various subjects, which at times, results in
+      <a href="work.html#installation"><span data-text="installation">installation</span> <span data-text="works">works</span></a> and <a href="work.html#collaborative"><span data-text="collaborative">collaborative</span> <span data-text="projects">projects</span></a>
+      across different disciplines.
+    </p>
+  </section>
+
+  <!-- 3. Selected works carousel (click → work detail) -->
+  <!-- Scrolling down here moves the gallery left/right -->
+  <section class="carousel-section" id="works-scroll" aria-label="Selected works">
+    <div class="carousel-sticky">
+      <p class="scroll-hint">Drag to explore</p>
+      <div class="carousel" id="carousel"></div>
+    </div>
+  </section>
+
+  <!-- About is now its own page: about.html -->
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <!-- First screen: live 3D boxes from "Assignment 02.6.toe" (falls back to the video if this can't load) -->
+  <script src="js/three.min.js"></script>   <!-- Three.js r128, kept in the site folder (works offline, on any computer) -->
+  <script src="js/hero-boxes.js"></script>
+</body>
+</html>

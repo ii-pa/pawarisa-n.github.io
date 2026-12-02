@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <style>html,body{background:#000}</style>
+  <title>About Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the page: if Google Fonts is slow or blocked
+       (e.g. some countries / school networks), the site still shows right away. -->
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Noto+Sans+Thai:wght@300..600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Noto+Sans+Thai:wght@300..600&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="Home"></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <nav class="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="work.html" data-text="All Work">All Work</a>
+    <a href="about.html" data-text="About Me">About Me</a>
+    <!-- Contact page hidden for now: put this line back to show it again -->
+    <!-- <a href="contact.html">Contact</a> -->
+  </nav>
+
+  <!-- About Me (moved here from the home page) -->
+  <div class="about-wrap about-page" id="about">
+  <section class="about">
+    <!-- LEFT column: picture, Education, Language -->
+    <div class="about-side reveal">
+      <!-- frame takes the photo's own shape (landscape 4928 × 3264), so the whole photo shows, not zoomed in -->
+      <div class="frame portrait" style="aspect-ratio: 4928 / 3264">
+        <img src="images/about-photo-web.jpg" alt="Pawarisa Naphanuruk with a black ribbon sculpture">   <!-- web copy of "IMG_24 288.jpg" -->
+      </div>
+
+      <details class="cv-year cv-section">
+        <summary><h2>Education</h2><span class="cv-toggle" aria-hidden="true"></span></summary>
+        <ul class="cv-list">
+          <li><span class="yr">2024–current</span><p class="cv-title">Chulalongkorn University</p><p class="cv-role">International BFA in Communication Design, Faculty of Architecture</p></li>
+          <li><span class="yr">2016–2024</span><p class="cv-title">Ekamai International School</p></li>
+          <li><span class="yr">2016–2013</span><p class="cv-title">Saint Joseph Convent School</p></li>
+        </ul>
+      </details>
+
+      <details class="cv-year cv-section">
+        <summary><h2>Language</h2><span class="cv-toggle" aria-hidden="true"></span></summary>
+        <ul class="cv-list">
+          <li class="cv-title">English <span class="cv-role">(IELTS 7)</span></li>
+          <li class="cv-title">Thai <span class="cv-role">(Native)</span></li>
+          <li class="cv-title">Chinese <span class="cv-role">(HSK 4)</span></li>
+        </ul>
+      </details>
+    </div>
+
+
+    <!-- RIGHT column: About, Experience + CV download -->
+    <div class="about-main reveal">
+      <h2>About</h2>
+      <p class="bio">
+        Inspired by her love of reading, Pawarisa&rsquo;s work explores a wide range of subjects through
+        different perspectives and interpretations. She aims to continuously expand her understanding by
+        experimenting with various media and approaches, expressing her own evolving and often abstract
+        interpretation of art and design.
+      </p>
+      <!-- Skills (left) and Experience (right), side by side -->
+      <div class="cv-pair">
+
+      <div class="cv-block">
+        <details class="cv-year cv-section" data-auto-open open>
+          <summary><h2>Skills &amp; Software</h2><span class="cv-toggle" aria-hidden="true"></span></summary>
+          <ul class="cv-list">
+            <li><p class="cv-title">Motion Graphics</p><p class="cv-role">Adobe After Effects</p></li>
+            <li><p class="cv-title">3D Modeling &amp; Animation</p><p class="cv-role">Blender</p></li>
+            <li><p class="cv-title">Photo Editing</p><p class="cv-role">Adobe Photoshop<br>Adobe Lightroom</p></li>
+            <li><p class="cv-title">Moving Images Creation</p><p class="cv-role">Adobe Premiere Pro<br>DaVinci Resolve<br>Touch Design<br>CapCut</p></li>
+            <li><p class="cv-title">Graphic Design &amp; Illustration</p><p class="cv-role">Adobe Illustrator<br>Adobe InDesign<br>Procreate</p></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="cv-block">
+        <details class="cv-year cv-section" data-auto-open open>
+          <summary><h2>Experience</h2><span class="cv-toggle" aria-hidden="true"></span></summary>
+        <details class="cv-year" open><summary><span class="yr">2026</span><span class="cv-toggle" aria-hidden="true"></span></summary><ul class="cv-list">
+          <li><p class="cv-title">Ruen Thai Magazine: เรือนไทยวัสดุ</p><p class="cv-role">Part of Copywriting Team</p></li>
+          <li><p class="cv-title">นฤมิตข้ามสมุทร (The Passage Upon the Sea)</p><p class="cv-role">Part of Visual Developer Team</p></li>
+          <li><p class="cv-title">Thephadsadin Stadium Extended Visual for Community</p><p class="cv-role">Project Leader, Main Coordinator, and part of Visual Development Team</p></li>
+          <li><p class="cv-title">Freshmen Night: Violette Wautier</p><p class="cv-role">Visual &amp; Motion Designer</p></li>
+          <li><p class="cv-title">Freshmen Night</p><p class="cv-role">Motion Designer</p></li>
+          <li><p class="cv-title">BKK Book District: Wang Burapha Book District Design Lab</p><p class="cv-role">Designer &amp; Exhibitor</p></li>
+          <li><p class="cv-title">Bio/Rama Exhibition</p><p class="cv-role">Part of Design Team &amp; Exhibitor</p></li>
+          <li><p class="cv-title">Graphic Unfolded Exhibition</p><p class="cv-role">Part of Space Management Team &amp; Exhibitor</p></li>
+          <li><p class="cv-title">Routes of Roots Exhibition</p><p class="cv-role">Part of Graphic Design Team &amp; Exhibitor</p></li>
+        </ul></details>
+        <details class="cv-year"><summary><span class="yr">2025</span><span class="cv-toggle" aria-hidden="true"></span></summary><ul class="cv-list">
+          <li><p class="cv-title">Tapadkarnlakorn: Atlantis</p><p class="cv-role">Part of Graphic Design Team</p></li>
+          <li><p class="cv-title">2+1 The Untold Tales</p><p class="cv-role">Part of Visual &amp; Graphic Design Team</p></li>
+          <li><p class="cv-title">Arch First Date by Stu92</p><p class="cv-role">Illustrator &amp; Graphic Designer</p></li>
+          <li><p class="cv-title">Comm Ba-in Exhibition</p><p class="cv-role">Exhibitor</p></li>
+        </ul></details>
+        <details class="cv-year"><summary><span class="yr">2024</span><span class="cv-toggle" aria-hidden="true"></span></summary><ul class="cv-list">
+          <li><p class="cv-title">Architecture Student Committee</p><p class="cv-role">Part of Graphic Design Team</p></li>
+          <li><p class="cv-title">คอมดีทะลุจอ Exhibition</p><p class="cv-role">Project Leader &amp; Exhibitor</p></li>
+        </ul></details>
+        </details>
+      </div>
+      </div>
+
+      <!-- Put your CV file in the cv/ folder with this exact name -->
+      <a class="cv-download" href="cv/Pawarisa-Naphanuruk-CV.pdf" download>Download full CV ↓</a>
+
+    </div>
+  </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
