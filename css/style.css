@@ -1,0 +1,1127 @@
+/* ---------- Base ---------- */
+:root {
+  --ink: #f2f2f2;
+  --soft: #b5b5b5;
+  --muted: #8a8a8a;
+  --line: #2e2e2e;
+  --bg: #000;
+  --placeholder: #111;
+  --gutter: clamp(16px, 4vw, 48px);
+  --font: "Mona Sans", "Noto Sans Thai", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Fluid text sizes: clamp(smallest, grows with window width, largest).
+     The largest values are 30% bigger than the original design.
+     To make ALL text bigger/smaller, change the numbers here. */
+  --fs-xs:   clamp(12px, 0.6rem + 0.45vw, 15.6px);   /* tiny labels, table, footer links */
+  --fs-sm:   clamp(13px, 0.65rem + 0.5vw, 17px);     /* card titles, nav links */
+  --fs-base: clamp(14px, 0.7rem + 0.55vw, 18.2px);   /* body text, descriptions */
+  --fs-md:   clamp(15px, 0.75rem + 0.6vw, 19.5px);   /* small headings, hero subtitle */
+  --fs-lg:   clamp(19px, 0.9rem + 1.3vw, 28.6px);    /* home statement paragraph */
+  --fs-xl:   clamp(40px, 6.5vw, 83px);               /* project title */
+  --fs-menu: clamp(42px, 9vw, 104px);                /* full-screen menu links */
+  --fs-hero: clamp(48px, 11.7vw, 166px);             /* big name on home page */
+
+  /* Full screen height that also behaves on phones (address bar showing/hiding) */
+  --screen: 100vh;
+}
+@supports (height: 100dvh) {
+  :root { --screen: 100dvh; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;            /* never scroll sideways */
+  overflow-x: clip;              /* (modern browsers: same, but keeps the pinned gallery working) */
+  min-height: var(--screen);
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; max-width: 100%; }
+
+/* Image / placeholder frame */
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--placeholder);
+  border: 1px solid var(--line);
+}
+@media (max-width: 640px) { .frame { border: 0; } }   /* phones: no outline around pictures / videos */
+.frame img { position: absolute; inset: 0; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px var(--gutter);
+  padding-top: max(20px, env(safe-area-inset-top));
+  background: rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: blur(8px);   /* Safari (before v18) needs this prefix */
+  backdrop-filter: blur(8px);
+}
+.logo {
+  width: 2.8em; height: 2.8em;
+  /* the circle from the "a" in the Pawarisa logo (images/logo.png): 348px wide with a
+     7px line there, drawn here at the same proportions, with the same cut at the
+     upper left (102°–133°, where the "w" crosses it in the logo) */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 348 348'%3E%3Cpath d='M57.72 49.3 A170.5 170.5 0 1 0 138.55 7.23' fill='none' stroke='%23fff' stroke-width='7'/%3E%3C/svg%3E") center / contain no-repeat;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.02em;
+}
+.menu-btn {
+  width: 20px; height: 20px;          /* shorter bars (was 28px) */
+  background: none; border: 0; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 4px 0;
+}
+.menu-btn span { display: block; height: 1px; background: var(--ink); transition: transform .3s, opacity .3s; }
+.menu-open .menu-btn span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+.menu-open .menu-btn span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+.header-links { display: flex; gap: 1.6em; font-size: var(--fs-sm); }
+.header-links a { color: var(--muted); transition: color .2s; }
+.header-links a:hover, .header-links a.active { color: var(--ink); }
+
+/* Full-screen menu */
+/* Menu: fills the whole screen and fades in */
+.menu-overlay {
+  position: fixed; inset: 0; z-index: 40;
+  width: 100%;
+  height: var(--screen);
+  background: var(--bg);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 var(--gutter);
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s;
+}
+.menu-open .menu-overlay { opacity: 1; pointer-events: auto; }
+/* dim the other half; clicking it closes the menu */
+.menu-backdrop {
+  position: fixed; inset: 0; z-index: 39;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s;
+}
+.menu-open .menu-backdrop { opacity: 1; pointer-events: auto; }
+.menu-overlay a {
+  font-size: calc(var(--fs-menu) * 0.7);   /* 30% smaller */
+  font-weight: 300;
+  line-height: 1.265;                 /* 1.15 + 10% */
+  width: fit-content;
+  transition: font-weight .25s ease-in-out;   /* eases to thin on hover, like the other links */
+}
+.menu-overlay a:hover,
+.menu-overlay a:focus-visible { font-style: italic; font-weight: 200; }   /* same as statement links */
+.menu-open { overflow: hidden; }
+
+/* ---------- Home: each section fills one screen ---------- */
+.hero,
+.carousel-section,
+.statement,
+.about-wrap { min-height: var(--screen); }
+
+/* Home: hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* touch screens: the first screen handles finger slides itself
+     (left / right twists the boxes, up goes to Selected Works) */
+  touch-action: none;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 var(--gutter) 48px;
+}
+/* full-screen background video */
+.hero-bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;                 /* fills the whole screen on any device */
+  z-index: 0;
+  pointer-events: none;
+}
+/* logo in the middle of the first screen */
+.hero > .hero-logo {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  /* +50% again. The PNG has wide transparent margins, so the image may be wider than the
+     screen while the visible logo (about 68% of the file) still fits inside it. */
+  width: clamp(min(432px, 108vw), 86.4vw, 1404px);   /* 20% smaller than before */
+  max-width: none;
+  object-fit: contain;
+  height: auto;
+  z-index: 4;                         /* top-most layer */
+  pointer-events: none;
+  animation: logo-fade-in 3s ease forwards;      /* fades in over 3 seconds when the site opens */
+}
+@keyframes logo-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* black layer over the background video (logo sits above it) */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: rgba(0, 0, 0, 0.5);    /* 0 = clear, 1 = solid black */
+  pointer-events: none;
+}
+/* live buildings (js/hero-boxes.js): lighter, so the white tops stay bright like the Shift + T render */
+.hero.has-canvas::before { background: rgba(0, 0, 0, 0.2); }
+/* soft fade from the video into black at the bottom of page 1 (no hard line) */
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  height: 20%;                       /* fade starts 80% down the screen (was 60%) */
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.9) 80%, #000 100%);
+  pointer-events: none;
+}
+.hero > *:not(.hero-bg):not(.hero-logo) { position: relative; z-index: 2; }
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* portrait videos are shown whole (not cropped) inside landscape boxes */
+.frame video.is-portrait { object-fit: contain; background: #000; }
+.hero h1 {
+  font-size: var(--fs-hero);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+.hero p { margin-top: 16px; color: var(--muted); font-size: var(--fs-md); }
+
+/* ---------- Home: carousel ---------- */
+/* Selected Works: drag the gallery left / right */
+.carousel-section {
+  position: relative;
+}
+.carousel-sticky {
+  position: relative;
+  min-height: var(--screen);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 194px 0 175px;            /* space above / below the gallery (below = 194px − 10%) */
+  overflow: hidden;
+}
+/* "scroll" hint: small grey centred text that gently pulses every 2s.
+   JS places it in the exact middle of the gap between page 1 and the gallery. */
+.scroll-hint {
+  position: absolute; left: 0; right: 0;
+  top: 108px;                        /* replaced by JS */
+  transform: translateY(-50%);
+  margin: 0;
+  text-align: center;
+  padding: 0 var(--gutter);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  animation: hint-pulse 2s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }
+.carousel {
+  display: flex;
+  --card-gap: clamp(8px, 1.2vw, 20px);   /* tighter gap between frames */
+  gap: var(--card-gap);              /* gap between cards, like the wireframe */
+  padding: 0 var(--gutter);
+  overflow-x: auto;                  /* swipe / trackpad sideways also works */
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: ew-resize;                 /* left-right cursor over the gallery */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel::after { content: ""; flex: 0 0 1px; }   /* keeps the right-hand gutter when scrolled to the end */
+.carousel.dragging,
+.carousel.dragging * { cursor: grabbing; }
+.carousel.dragging a { pointer-events: none; }
+.card-portrait {
+  /* exactly 4 cards fit across the screen before you need to drag:
+     (screen width − side margins − 3 gaps) ÷ 4 */
+  flex: 0 0 calc((100vw - 2 * var(--gutter) - 3 * var(--card-gap)) / 4);
+  min-width: 120px;
+}
+/* same height as before; the width is set by fitting 4 across, so the shape adapts */
+.card-portrait .frame {
+  aspect-ratio: auto;
+  height: min(max(267px, 37.33vw), calc((var(--screen) - 220px) * 1.2));
+}
+.card-meta {
+  display: flex; justify-content: space-between; gap: 12px;
+  margin-top: 10px; font-size: var(--fs-sm);
+}
+.card-meta .year { color: var(--muted); }
+.card-portrait .frame img,
+.card-landscape .frame img { transition: transform .6s ease; }
+.card-portrait:hover .frame img,
+.card-landscape:hover .frame img { transform: scale(1.04); }
+
+/* Gallery + All Work hover: picture fades under a white layer, text turns light italic (no underline) */
+.card-portrait .frame::after,
+.card-landscape .frame::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: rgba(255, 255, 255, 0.6);   /* white layer: 0 = clear, 1 = solid */
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.card-portrait:hover .frame::after,
+.card-portrait:focus-visible .frame::after,
+.card-landscape:hover .frame::after,
+.card-landscape:focus-visible .frame::after { opacity: 1; }
+.card-portrait .card-meta span,
+.card-landscape .card-meta span { transition: font-weight .25s ease; }
+.card-portrait:hover .card-meta span,
+.card-portrait:focus-visible .card-meta span,
+.card-landscape:hover .card-meta span,
+.card-landscape:focus-visible .card-meta span { font-style: italic; font-weight: 200; text-decoration: none; }
+
+/* ---------- Home: statement ---------- */
+.statement {
+  padding: 96px var(--gutter);
+  display: flex; justify-content: center; align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.statement p {
+  max-width: 30em;
+  text-align: center;
+  hyphens: none;                     /* never split a word */
+  overflow-wrap: normal;
+  text-wrap: pretty;                 /* no single word left alone on the last line */
+  font-size: calc(var(--fs-lg) * 1.2 * 0.8);   /* introduction text: 20% smaller than before */
+  font-weight: 300;
+  color: var(--soft);
+  line-height: 1.885;                /* 1.45 + 30% */
+}
+.statement a {
+  font-weight: 600;                  /* bold when not hovered */
+  color: var(--ink);
+  transition: font-weight .25s ease;
+}
+/* Each word keeps its bold width while hovered, so the light text never makes words
+   jump lines. Words are separate pieces, so a long link can still wrap onto the next line. */
+.statement a span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.statement a span::after {
+  content: attr(data-text);          /* invisible bold copy that holds the width */
+  font-weight: 600;
+  font-style: normal;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.statement a:hover,
+.statement a:focus-visible {
+  font-style: italic;                /* italic + thin on hover */
+  font-weight: 200;
+}
+
+/* ---------- Home: about ---------- */
+.about-wrap { display: flex; align-items: center; }
+.about {
+  display: grid;
+  grid-template-columns: minmax(216px, 1.08fr) 2fr;   /* left column: +20%, then −10% */
+  gap: clamp(24px, 5vw, 64px);
+  padding: 96px var(--gutter);
+  width: 100%;
+  max-width: 1320px; margin: 0 auto;
+  align-items: start;
+  line-height: 1.755;                /* line spacing: 1.95 − 10% */
+}
+.about .portrait { aspect-ratio: 4 / 3; width: 100%; }   /* landscape */
+.about h2 {                          /* About / Education / Language / Experience */
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+.about .bio { font-size: calc(var(--fs-base) * 1.1); color: var(--soft); max-width: none; }   /* spans the full width of Skills + Experience below */
+
+/* CV: Education / Language / Experience */
+.cv-block { margin-top: 79px; }   /* +10% */
+.cv-row {
+  display: grid; grid-template-columns: 7.5em 1fr;
+  gap: 16px;
+  padding: 21px 0;                   /* space between year groups (+50%) */
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-base);
+}
+.cv-row .yr { font-size: 1.2em; font-weight: 500; }
+.cv-list { list-style: none; display: grid; gap: 21px; }   /* space under each grey role (+50%) */
+.cv-title { color: var(--ink); font-size: 1.2em; font-weight: 500; }
+.cv-role { color: var(--muted); font-size: 0.88em; }   /* grey role text (+10%) */
+.cv-list li.cv-title .cv-role { font-size: 0.73em; }  /* "(HSK 4)" inside a title */
+.cv-download {
+  display: block;
+  width: fit-content;
+  margin: 72px 0 0 auto;             /* pushes it to the right */
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: color .2s, border-color .2s;
+}
+.cv-download:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Experience: each year opens / closes */
+.cv-year {
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-base);
+}
+.cv-year summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 21px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.cv-year summary::-webkit-details-marker { display: none; }
+.cv-count { color: var(--muted); font-size: 0.88em; transition: opacity .2s; }
+.cv-year[open] > summary .cv-count { opacity: 0; }
+/* + / − icon */
+.cv-toggle { position: relative; width: 14px; height: 14px; }
+.cv-toggle::before,
+.cv-toggle::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 1px; background: var(--ink);
+  transition: transform .3s ease;
+}
+.cv-toggle::after { transform: rotate(90deg); }
+.cv-year[open] > summary .cv-toggle::after { transform: rotate(0deg); }
+.cv-year summary:hover .yr { text-decoration: underline; text-underline-offset: 4px; }
+.cv-year .cv-list { padding: 0 0 28px calc(7.5em + 16px); }
+
+/* LEFT column (Education, Language): open/close, text 0.9 × 0.8 = 72% of normal */
+.about-side .cv-section:first-of-type { margin-top: 66px; }               /* +10% */
+.about-side .cv-section { font-size: calc(var(--fs-base) * 0.72); }
+.about-side .cv-section summary { grid-template-columns: 1fr auto; padding: 23px 0; }  /* +10% */
+.about-side .cv-section h2 { font-size: calc(var(--fs-lg) * 0.72); margin: 0; }
+.about-side .cv-section .cv-list { padding-left: 0; }
+.about-side .cv-section .yr { display: block; font-size: 1.2em; font-weight: 500; }
+
+/* RIGHT column open/close topic (Skills): heading sits ON TOP of the grey line */
+.about-main .cv-section { border-top: 0; }
+.about-main .cv-section > summary {
+  grid-template-columns: 1fr auto;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.about-main .cv-section > summary h2 { margin: 0; }
+.about-main .cv-section > .cv-list { padding: 18px 0 0; }   /* same spacing as Experience entries */
+/* Experience: no double line between its heading line and the first year */
+.cv-section > .cv-year:first-of-type { border-top: 0; }
+/* Skills (left) + Experience (right) side by side */
+.cv-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px clamp(24px, 3vw, 48px);
+  align-items: start;
+  margin-top: 79px;
+}
+.cv-pair > .cv-block { margin-top: 0; }
+/* line under "Skills" lines up with the line under "Experience" */
+.about-main .cv-section > summary { padding-bottom: 18px; }
+
+/* RIGHT column text = same size as LEFT column (72% of normal) */
+.about-main h2 { font-size: calc(var(--fs-lg) * 0.72); }
+.about-main .bio { font-size: calc(var(--fs-base) * 1.1 * 0.72); }
+.about-main .cv-year { font-size: calc(var(--fs-base) * 0.72); }
+
+
+
+/* Smooth open/close where the browser supports it */
+@supports (interpolate-size: allow-keywords) {
+  .cv-year { interpolate-size: allow-keywords; }
+  .cv-year::details-content {
+    height: 0; overflow: hidden;
+    transition: height .4s ease, content-visibility .4s allow-discrete;
+  }
+  .cv-year[open]::details-content { height: auto; }
+}
+
+
+
+
+/* ---------- Work detail (fits one screen on desktop) ---------- */
+.detail {
+  min-height: var(--screen);
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  padding: 110px var(--gutter) 40px;
+}
+.detail .frame {
+  aspect-ratio: 16 / 9;
+  width: min(100%, calc((var(--screen) - 240px) * 16 / 9));
+}
+.detail h1 {
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+/* last word + year never split, so the year always sits right after the title */
+.detail h1 .title-end { white-space: nowrap; }
+/* words kept on one line in a project title (data.js titleHtml); phones let them wrap so they fit */
+.detail h1 .keep-line { white-space: nowrap; }
+@media (max-width: 640px) { .detail h1 .keep-line { white-space: normal; } }
+.detail h1 sup {
+  font-size: var(--fs-xs); color: var(--muted); font-weight: 400;
+  vertical-align: top;
+  position: relative; top: 0.35em;
+  margin-left: 10px;
+  letter-spacing: 0;
+}
+.detail .desc { margin-top: 20px; font-size: var(--fs-xs);   /* same size as the Discipline / Collaborator table below */ color: var(--soft); max-width: 46ch; }
+.spec { margin-top: 32px; border-collapse: collapse; font-size: var(--fs-xs); width: 100%; max-width: 26em; }
+.spec th, .spec td { padding: 8px 12px 8px 0; text-align: left; vertical-align: top; }
+.spec th { font-weight: 400; color: var(--muted); width: 8em; border-right: 1px solid var(--line); }
+.spec td { padding-left: 12px; }
+.spec tr + tr th, .spec tr + tr td { border-top: 1px solid var(--line); }
+.detail-nav {
+  grid-column: 1 / -1;
+  display: flex; justify-content: space-between; gap: 16px;
+  padding-top: 24px; border-top: 1px solid var(--line);
+  font-size: var(--fs-sm); color: var(--muted);
+}
+.detail-nav a:hover { color: var(--ink); }
+.detail-nav-pages { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 40px; }
+
+/* ---------- All work ---------- */
+.work-page { min-height: var(--screen); padding: 100px var(--gutter) 80px; }
+.work-group { padding: 40px 0 56px; }
+.work-group h2 {
+  font-size: var(--fs-md); font-weight: 500;
+  padding-bottom: 8px; margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  max-width: 26em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 20px;
+}
+.card-landscape .frame { aspect-ratio: 16 / 10; }
+
+/* ---------- Reveal animation ---------- */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+.carousel .reveal { transition: opacity .35s ease, transform .35s ease; }   /* page 2 cards: quick fade */
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  /* About: Skills + Experience stack when the right column gets narrow */
+  .cv-pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .detail { grid-template-columns: 1fr; padding-top: 96px; align-items: start; }
+  .detail .frame { width: 100%; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .about { grid-template-columns: 1fr; }
+  .about .portrait { max-width: 100%; }
+  .cv-year summary { grid-template-columns: 1fr auto; }
+  .cv-year .cv-list { padding-left: 0; }
+  .cv-pair { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .header-links { gap: 14px; }
+  .cv-row { grid-template-columns: 1fr; gap: 6px; }
+  .detail-nav { flex-wrap: wrap; }
+}
+/* Short screens (phones turned sideways): don't force full-height sections */
+@media (max-height: 500px) {
+  .hero, .carousel-section, .statement, .about-wrap, .detail { min-height: 0; }
+  .hero { min-height: var(--screen); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* used briefly by JS to open sections instantly, without animation */
+.no-anim *, .no-anim *::before, .no-anim *::after,
+.no-anim .cv-year::details-content { transition: none !important; }
+
+/* links inside the project detail table (e.g. Discipline → All Work section) */
+.spec td a { text-decoration: none; }   /* no underline */
+/* jumping to a section on All Work: keep its title clear of the fixed header */
+.work-group { scroll-margin-top: 80px; }
+
+/* Project / selected work pages: links turn light italic on hover (same as the rest of the site) */
+.detail-nav a,
+.spec td a,
+.sound-btn { transition: color .2s, font-weight .25s ease; }
+.detail-nav a:hover, .detail-nav a:focus-visible,
+.spec td a:hover, .spec td a:focus-visible { font-style: italic; font-weight: 200; }
+
+/* "Sound on / off" button under a video */
+.sound-btn {
+  position: absolute;                /* top-right corner of the video frame */
+  top: 14px; right: 14px;
+  z-index: 2;
+  display: block;
+  line-height: 0;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));   /* stays visible on light video */
+  background: none; border: 0; padding: 0;
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  cursor: pointer;
+}
+.sound-btn:hover { color: var(--ink); }
+.sound-btn[aria-pressed="true"] { color: var(--ink); }
+
+/* space between description paragraphs */
+.detail .desc + .desc { margin-top: 1em; }
+
+/* "Credit: …" line under a project description */
+.detail .credit { color: var(--muted); }
+.detail .credit a { color: var(--ink); transition: font-weight .25s ease; }
+.detail .credit a:hover, .detail .credit a:focus-visible { font-style: italic; font-weight: 200; }
+
+/* Links inside a project description (e.g. Casino → Gossip - Måneskin):
+   bold, then light italic on hover, like the linked words on the home page */
+.detail .desc:not(.credit) a { color: var(--ink); font-weight: 600; transition: font-weight .25s ease; }
+.detail .desc:not(.credit) a:hover,
+.detail .desc:not(.credit) a:focus-visible { font-style: italic; font-weight: 200; }
+
+/* Page 3: grain / noise that follows the cursor while it moves */
+.cursor-noise {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.statement > p { position: relative; z-index: 1; }
+
+/* Soft, misty fades between page 2 → 3 → 4 (instead of hard lines),
+   in the same spirit as the video fading into black between page 1 and 2. */
+.carousel-section::after,
+.statement::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 90px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.statement::before,
+.about-wrap::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0;
+  height: 90px;
+  background: linear-gradient(to top, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.about-wrap { position: relative; }
+.about { position: relative; z-index: 1; }
+
+/* Page 3 statement: same fade-in as page 4, a little slower and from further down */
+.reveal.reveal-slow { transform: translateY(32px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.reveal-slow.in { transform: none; }
+
+/* Page 3: the cursor is hidden; the noise draws a pen stroke instead */
+@media (hover: hover) and (pointer: fine) {
+  .statement, .statement * { cursor: none; }
+}
+
+/* Fade between pages: each page fades in on open, and out before leaving */
+body { animation: page-fade-in .5s ease both; }
+@keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
+html { background: #000; color-scheme: dark; }   /* never show a white background */
+/* black cover that fades in before going to another page */
+.page-cover {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #000;
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s ease;
+}
+html.page-leaving .page-cover { opacity: 1; }
+/* home page 1 fades to black while scrolling down (set by JS) */
+.hero { will-change: opacity; }
+
+/* phones: 4 cards would be too thin, so show about 1.5 cards instead */
+@media (max-width: 640px) {
+  .card-portrait { flex-basis: 62vw; }
+  .card-portrait .frame { height: calc(62vw * 4 / 3); }
+}
+
+/* Project page layout "portrait-pair": video frame shaped like the home gallery cards + a column of two squares.
+   The group stretches across the whole left side, up to where the project title begins. */
+.media-grid {
+  --g: clamp(8px, 1.2vw, 16px);                   /* gap between frames */
+  display: flex;
+  align-items: stretch;
+  gap: var(--g);
+  /* as wide as the left side allows, but never taller than the screen */
+  width: min(100%, calc((var(--screen) - 240px) * (var(--card-ratio, 0.57) + 0.5)));
+}
+.detail .media-grid .frame { width: auto; }
+/* video frame: same shape as the home gallery cards (--card-ratio is set by JS) */
+.media-grid .frame.main { flex: var(--card-ratio, 0.57) 1 0; aspect-ratio: var(--card-ratio, 0.57); }
+/* squares column: its width follows the video frame so the two squares match its height */
+.media-side { flex: 0.5 1 0; display: flex; flex-direction: column; gap: var(--g); }
+.media-grid .frame.square { flex: 1; aspect-ratio: auto; }   /* two squares, together as tall as the video */
+
+/* Click the video on a project page to see it full screen */
+.frame.zoomable { cursor: zoom-in; }
+.video-viewer {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.video-viewer.open { opacity: 1; }
+.video-viewer video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto; height: auto;
+  background: #000;
+}
+.viewer-close {
+  position: absolute; top: 16px; right: 20px;
+  background: none; border: 0; color: var(--ink);
+  font: 300 36px/1 var(--font);
+  cursor: pointer;
+}
+.viewer-close:hover { font-style: italic; font-weight: 200; }
+.media-grid .frame.main { background: #000; }
+.media-grid .frame video,
+.media-grid .frame video.is-portrait { object-fit: contain; background: #000; }   /* whole video, never cropped; black fills any space */
+
+/* Scrub bar along the bottom of a project video: drag or click to jump through it */
+.scrub {
+  --p: 0%;
+  display: block;                       /* below the video; width is matched to the video by JS */
+  height: 18px;                         /* easy to grab, but the line itself is thin */
+  margin: clamp(16px, 2.5vh, 28px) 0 0; padding: 0;
+  background: transparent;
+  -webkit-appearance: none; appearance: none;
+  cursor: pointer;
+  opacity: .7;
+  transition: opacity .2s;
+}
+.scrub:hover, .scrub:focus-visible, .media-wrap:hover .scrub { opacity: 1; }
+/* the track: white for the part already played, faint for the rest */
+.scrub::-webkit-slider-runnable-track {
+  height: 2px; margin-top: 8px;
+  background: linear-gradient(to right, var(--ink) var(--p), rgba(255,255,255,.25) var(--p));
+}
+.scrub::-moz-range-track { height: 2px; background: rgba(255,255,255,.25); }
+.scrub::-moz-range-progress { height: 2px; background: var(--ink); }
+/* no visible handle (dot): the bar still drags and clicks; the white part shows the position */
+.scrub::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 12px; height: 18px; margin-top: -8px;
+  background: transparent; border: 0; box-shadow: none;
+}
+.scrub::-moz-range-thumb { width: 12px; height: 18px; background: transparent; border: 0; box-shadow: none; }
+
+/* Project page layout "video-over-image": video on top, the photo underneath at its own shape */
+.detail .frame.still {
+  width: 100%;
+  margin-top: clamp(16px, 2.5vh, 28px);
+  aspect-ratio: auto;
+}
+.detail .frame.still img { position: static; width: 100%; height: auto; }
+
+/* =========================================================
+   MOBILE VERSION (phones, up to 640px wide)
+   ========================================================= */
+@media (max-width: 640px) {
+  /* Gallery: smaller gaps above / below on a phone screen */
+  .carousel-sticky { padding: 150px 0 64px; min-height: 0; }   /* room for "Drag to explore" below the top bar */
+
+  /* About + CV: readable sizes on a phone (desktop shrinks these to fit columns) */
+  .about { padding: 72px var(--gutter); gap: 40px; line-height: 1.6; }
+  .about-main h2,
+  .about-side .cv-section h2 { font-size: 20px; }
+  .about-main .bio { font-size: 15px; }
+  .about-main .cv-year,
+  .about-side .cv-section { font-size: 15px; }
+  .cv-title { font-size: 1.05em; }
+  .cv-role { font-size: 0.9em; }
+  .cv-block { margin-top: 48px; }
+  .about-side .cv-section:first-of-type { margin-top: 32px; }
+  .cv-download { font-size: 13px; margin-top: 40px; }
+
+  /* Project pages: readable description and details */
+  .detail { padding-top: 92px; gap: 28px; }
+  .detail .desc { font-size: 13px; max-width: none; }   /* same size as the Collaborator names */
+  .spec { font-size: 13px; max-width: none; }
+  .detail-nav { font-size: 14px; }
+
+  /* Statement: a little more breathing room at the sides */
+  .statement { padding: 72px 24px; }
+}
+
+/* Touch screens (no mouse): taps must not leave hover effects stuck on */
+@media (hover: none) {
+  .card-portrait:hover .frame::after,
+  .card-landscape:hover .frame::after { opacity: 0; }
+  .card-portrait:hover .card-meta span,
+  .card-landscape:hover .card-meta span { font-style: normal; font-weight: 400; }
+  .card-portrait:hover .frame img,
+  .card-landscape:hover .frame img,
+  .card-portrait:hover .frame video,
+  .card-landscape:hover .frame video { transform: none; }
+  /* links / buttons: no italic, thin or colour change after a tap */
+  .statement a:hover, .detail-nav a:hover, .spec td a:hover, .detail .credit a:hover,
+  .detail .desc:not(.credit) a:hover, .to-top:hover, .footer-links a:hover, .send-btn:hover,
+  .viewer-close:hover { font-style: normal; font-weight: inherit; }
+  .detail-nav a:hover { color: inherit; }
+  .sound-btn:hover:not([aria-pressed="true"]) { color: var(--muted); }
+  .header-links a:hover:not(.active), .to-top:hover, .footer-links a:hover { color: var(--muted); }
+  .cv-year summary:hover .yr { text-decoration: none; }
+}
+
+/* Project page layout "image-over-video": photo on top, the video underneath */
+.detail .media-wrap > .frame.still:first-child { margin-top: 0; }
+.detail .frame.below { margin-top: clamp(16px, 2.5vh, 28px); }
+
+/* "image-over-video": the video below is exactly as wide as the photo above (same size, aligned) */
+.detail .media-wrap > .frame.below { width: 100% !important; }
+
+/* "Back to the top" at the end of every page: small grey text that gently flickers every 2s */
+.to-top {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 40px var(--gutter) 48px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  animation: hint-pulse 2s ease-in-out infinite;
+  transition: color .2s, font-weight .25s ease;
+}
+.to-top:hover, .to-top:focus-visible { color: var(--ink); font-style: italic; font-weight: 200; }
+@media (prefers-reduced-motion: reduce) { .to-top { animation: none; } }
+
+/* Home page footer: name on the left, social media links on the right */
+.site-footer {
+  display: flex; flex-direction: column; align-items: flex-start;   /* name, then links underneath */
+  gap: 14px;
+  margin: 0 var(--gutter);
+  padding: 20px 0 32px;
+  border-top: 1px solid var(--line);
+  font-size: calc(var(--fs-xs) * 0.85);   /* a little smaller than the old © line */
+  color: var(--muted);
+}
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }   /* one link per line */
+.footer-links a { color: var(--muted); transition: color .2s, font-weight .25s ease; }   /* same grey as the old © line */
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--ink); font-style: italic; font-weight: 200; }
+
+/* Gallery cards: fade only, no up/down movement (so dragging never makes them bounce) */
+.carousel .reveal, .carousel .reveal.in { transform: none; }
+
+/* Mobile About order: picture, About, Skills & Experience, then Education & Language, then CV link */
+@media (max-width: 640px) {
+  .about { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .about-side, .about-main { display: contents; }
+  .about .portrait { order: 1; margin-bottom: 40px; }
+  .about-main > h2 { order: 2; }
+  .about-main > .bio { order: 3; }
+  .about-main > .cv-pair { order: 4; margin-top: 48px; }
+  .about-side > .cv-section { order: 5; }
+  .about-side > .cv-section:first-of-type { margin-top: 48px; }
+  .about-main > .cv-download { order: 6; }
+}
+
+/* Full-screen picture viewer (same look as the video viewer) */
+.image-viewer { cursor: zoom-out; }
+.image-viewer img {
+  max-width: 100%; max-height: 100%;
+  width: auto; height: auto;
+  object-fit: contain;
+  display: block;
+}
+@media (max-width: 640px) {
+  .video-viewer { padding: 12px; }
+  .viewer-close { top: 10px; right: 14px; }
+}
+/* full-screen viewers: picture / video always fit inside the screen (also on phones) */
+.video-viewer > img,
+.video-viewer > video {
+  min-width: 0; min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.viewer-close { z-index: 1; text-shadow: 0 0 8px rgba(0,0,0,.8); }
+
+/* Project pages (computer): text column starts level with the first picture */
+@media (min-width: 861px) {
+  .detail { align-items: start; align-content: start; }
+}
+
+/* Phone: the statement (page 3) no longer fills a whole screen, so less empty space above / below */
+@media (max-width: 640px) {
+  .statement { min-height: 0; padding: 88px 24px; }        /* gaps around the statement (−30%, +10%, +15%, +40%) */
+  .carousel-section { min-height: 0; }   /* gallery no longer fills a whole phone screen */
+}
+@media (max-width: 640px) {
+  .carousel-sticky { padding-bottom: 81px; }   /* gallery → statement gap (−30%, +10%, +15%, +40%) */
+  .about { padding-top: 88px; }               /* statement → About gap (−30%, +10%, +15%, +40%) */
+}
+
+/* Per-project size of the pictures on its page (data.js `mediaScale`, e.g. 0.7 = 30% smaller) */
+.detail .media-wrap { width: calc(100% * var(--media-scale, 1)); margin-inline: auto; }   /* smaller pictures sit centred in their column */
+
+/* Phones: project pictures / videos reach both edges of the screen (no side margins) */
+@media (max-width: 640px) {
+  .detail .media-wrap {
+    width: auto;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .detail .media-wrap > .frame,
+  .detail .media-grid { width: 100% !important; }   /* beats the inline width main.js sets for desktop */
+  /* no big empty gap between the picture and the title */
+  .detail { min-height: 0; align-content: start; }
+}
+
+/* All Work: a section with no projects yet shows just its title and line */
+.work-group .grid:empty { display: none; }
+
+/* ---------- Contact page ---------- */
+.contact-page {
+  min-height: var(--screen);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  padding: 140px var(--gutter) 80px;
+  max-width: 1320px; margin: 0 auto;
+}
+.contact-intro h1 {
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.contact-intro p { margin-top: 20px; color: var(--soft); font-size: calc(var(--fs-base) * 1.1 * 0.72); max-width: 32ch; }
+.contact-form { display: grid; gap: 28px; width: 100%; max-width: 85%; }   /* narrower boxes; full width on phones (below) */
+@media (max-width: 860px) { .contact-form { max-width: none; } }
+.field { display: grid; gap: 8px; }
+.field span { font-size: var(--fs-xs); color: var(--muted); }
+.field input,
+.field textarea {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #2d2d2d;          /* dark grey outline box (#383838 − 20%) */
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-base);
+  padding: 10px 12px;
+  border-radius: 0;
+  outline: none;
+  transition: border-color .2s;
+  resize: vertical;
+}
+.field textarea { min-height: 140px; line-height: 1.6; }
+/* grey hint text inside an empty field */
+.field input::placeholder,
+.field textarea::placeholder { color: #5c5c5c; opacity: 1; font-size: calc(var(--fs-xs) * 0.85); }   /* dimmer + smaller than the "Message" label */
+@media (max-width: 640px) {
+  .field input::placeholder,
+  .field textarea::placeholder { font-size: 11px; }   /* label is 13px on phones */
+}
+.field input:focus,
+.field textarea:focus { border-color: var(--ink); }
+.field.invalid input,
+.field.invalid textarea { border-color: #c86a6a; }
+.form-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 8px; }
+.form-status { font-size: var(--fs-xs); color: var(--muted); }
+.send-btn {
+  background: none; border: 0; color: var(--ink);   /* no frame around the button */
+  font: inherit; font-size: var(--fs-sm);
+  padding: 12px 0;
+  cursor: pointer;
+  transition: background .2s, color .2s, font-weight .25s ease;
+  flex-shrink: 0;
+}
+.send-btn:hover, .send-btn:focus-visible { font-style: italic; font-weight: 200; }
+@media (max-width: 860px) {
+  .contact-page { grid-template-columns: 1fr; padding-top: 110px; }
+}
+@media (max-width: 640px) {
+  .contact-intro p { font-size: 15px; }
+  .field span { font-size: 13px; }
+  .field input, .field textarea { font-size: 16px; }   /* 16px stops phones zooming in when typing */
+  .form-foot { flex-direction: column-reverse; align-items: stretch; }
+  .send-btn { align-self: flex-end; padding: 14px 0; font-size: 16px; }
+}
+
+/* About photo: same width as the lines under it (full column), whole photo shown */
+.about .portrait { width: 100%; }
+@media (max-width: 640px) {
+  .about .portrait { width: 100%; align-self: stretch; }   /* full width on phones, like the lines */
+}
+
+/* Card cover set with coverFill: always fills the whole card (cropped), even if the video is tall */
+.frame video.fill, .frame video.fill.is-portrait { object-fit: cover; }
+
+/* Card videos play only on hover: over a still image the video stays invisible until it is playing */
+.frame video.hover-video.over-still { opacity: 0; transition: opacity .25s ease; }
+.frame video.hover-video.over-still.playing { opacity: 1; }
+.card-portrait .frame video.hover-video, .card-landscape .frame video.hover-video { transition: transform .6s ease, opacity .25s ease; }
+.card-portrait:hover .frame video.hover-video, .card-landscape:hover .frame video.hover-video { transform: scale(1.04); }   /* zooms with the still */
+
+/* Project page layout "image-stack": photos stacked, every frame 16:9 (photo fills it, edges trimmed) */
+.detail .media-wrap > .frame.stack { width: 100%; aspect-ratio: 16 / 9; }
+.detail .media-wrap > .frame.stack + .frame.stack { margin-top: clamp(16px, 2.5vh, 28px); }
+
+/* ---------- Project pages (desktop): left picture column always wider than the text column,
+   and the text column stays pinned while the pictures scroll (Back / Previous / Next are not pinned) ---------- */
+/* .detail-body = pictures + text. On phones / narrow screens it is "invisible" (the old one-column grid applies) */
+.detail-body { display: contents; }
+@media (min-width: 861px) {
+  .detail { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .detail-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 72px);
+    align-items: start;
+  }
+  /* the pinned text stops (and then scrolls up with the pictures) about 20% of the screen before Back / Previous / Next */
+  .detail-body:has(.media-wrap > .frame + .frame) .detail-info { margin-bottom: 20vh; }
+  .detail .media-wrap { align-self: start; }
+  .detail .detail-info { position: sticky; top: 110px; align-self: start; }
+  /* title wraps inside its (narrower) column instead of pushing the column wider */
+  .detail h1 .keep-line { white-space: normal; }
+  .detail h1 { font-size: min(var(--fs-xl), 3.8vw); }   /* a little smaller so long titles fit the narrower column */
+}
+
+/* Touch screens: a tapped link / card shows its hover look (light italic) for a second before the next page opens (main.js initTapLook) */
+.statement a.tapped, .menu-overlay a.tapped, .detail-nav a.tapped, .spec td a.tapped,
+.detail .credit a.tapped, .detail .desc a.tapped, .to-top.tapped, .footer-links a.tapped { font-style: italic; font-weight: 200; }
+.detail-nav a.tapped, .to-top.tapped, .footer-links a.tapped { color: var(--ink); }
+.card-portrait.tapped .frame::after, .card-landscape.tapped .frame::after { opacity: 1; }
+.card-portrait.tapped .card-meta span, .card-landscape.tapped .card-meta span { font-style: italic; font-weight: 200; text-decoration: none; }
+
+/* "image-stack" entry with natural: true → the picture keeps its own shape (not cropped to 16:9),
+   no taller than the screen, centred in the column */
+.detail .media-wrap > .frame.stack.natural { aspect-ratio: auto; width: fit-content; max-width: 100%; margin-inline: auto; }
+.detail .media-wrap > .frame.stack.natural img { position: static; display: block; width: auto; height: auto; max-width: 100%; max-height: calc(var(--screen) - 200px); }
+@media (max-width: 640px) { .detail .media-wrap > .frame.stack.natural { width: 100% !important; } .detail .media-wrap > .frame.stack.natural img { width: 100%; max-height: none; } }
+
+/* ---------- 16:9 everywhere: every picture / video frame on a project page ----------
+   pictures fill the 16:9 frame (edges trimmed); videos show whole, with black filling the rest */
+.detail .media-wrap > .frame {
+  aspect-ratio: 16 / 9 !important;
+  width: min(100%, calc((var(--screen) - 240px) * 16 / 9));
+  background: #000;
+}
+.detail .media-wrap > .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.detail .media-wrap > .frame video,
+.detail .media-wrap > .frame video.is-portrait,
+.detail .media-wrap > .frame video.fill { object-fit: contain; background: #000; transform: none; }
+.detail .media-wrap > .frame + .frame { margin-top: clamp(16px, 2.5vh, 28px); }
+@media (max-width: 640px) { .detail .media-wrap > .frame { width: 100% !important; } }
+
+/* Card cover zoom (data.js coverZoom → --zoom on the card frame); the hover zoom multiplies on top */
+.card-portrait .frame img, .card-landscape .frame img,
+.card-portrait .frame video, .card-landscape .frame video { transform: scale(var(--zoom, 1)); }
+.card-portrait:hover .frame img, .card-landscape:hover .frame img,
+.card-portrait:hover .frame video.hover-video, .card-landscape:hover .frame video.hover-video { transform: scale(calc(var(--zoom, 1) * 1.04)); }
+@media (hover: none) {
+  .card-portrait:hover .frame img, .card-landscape:hover .frame img,
+  .card-portrait:hover .frame video, .card-landscape:hover .frame video { transform: scale(var(--zoom, 1)); }
+}
+
+/* ---------- Project page layout "gallery": one 16:9 frame, arrows flip through the pictures ---------- */
+.detail .frame.gallery { touch-action: pan-y; user-select: none; }
+/* arrows: plain ‹ › outside the frame, level with its middle (no circle behind them) */
+.detail .media-wrap:has(.gal-nav) { position: relative; padding-bottom: 36px; }   /* room for the page number under the frame */
+@media (max-width: 640px) { .detail .media-wrap:has(.gal-nav) { padding-bottom: 0; } }
+/* exactly the same size and place as the 16:9 frame, so both arrows are the same distance from it */
+.gal-nav {
+  position: relative; width: min(100%, calc((var(--screen) - 240px) * 16 / 9)); aspect-ratio: 16 / 9; pointer-events: none;
+  /* pulled up so it lies exactly over the gallery frame just above it (works even with pictures before the gallery) */
+  margin-top: calc(-1 * min(100%, calc((var(--screen) - 240px) * 16 / 9)) * 9 / 16);
+}
+.gal-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 56px; border: 0; padding: 0; background: none;
+  color: var(--muted); font: 200 44px/56px var(--font); text-align: center; cursor: pointer;
+  pointer-events: auto; transition: color .2s;
+}
+.gal-prev { right: calc(100% + 6px); }   /* 6px gap between arrow box and frame, both sides */
+.gal-next { left: calc(100% + 6px); }
+.gal-btn:hover, .gal-btn:focus-visible { color: var(--ink); }
+/* phones: the frame reaches the screen edges, so the arrows sit just under it instead */
+@media (max-width: 640px) {
+  .gal-nav { position: static; width: auto; aspect-ratio: auto; margin-top: 0; display: flex; justify-content: space-between; align-items: center; padding: 4px var(--gutter) 0; }
+  .gal-btn { position: static; transform: none; }
+  .gal-count { position: static; transform: none; }
+}
+/* page number: under the frame, centred, plain text */
+.gal-count {
+  position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+  font-size: var(--fs-xs); color: var(--muted); pointer-events: none; white-space: nowrap;
+}
+
+/* image-stack / lead picture with contain: true → whole picture on black inside the 16:9 frame (not cropped) */
+.detail .media-wrap > .frame.contain img { object-fit: contain; }
+
+/* "See more" under a long detail list (more than 5 lines) */
+.see-more {
+  display: block; margin-top: 6px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: var(--fs-xs); color: var(--muted); transition: color .2s, font-weight .25s ease;
+}
+.see-more:hover, .see-more:focus-visible { color: var(--ink); font-style: italic; font-weight: 200; }
+
+/* contain pictures (e.g. Thephadsadin mockup): no outline, no black box — just the picture at its own shape */
+.detail .media-wrap > .frame.contain { aspect-ratio: auto !important; border: 0; background: none; }
+.detail .media-wrap > .frame.contain img { position: static; display: block; width: 100%; height: auto; }
+
+/* Gallery frame is exactly as wide as the picture above it; the ‹ › arrows sit just outside its edges */
+@media (min-width: 641px) {
+  .detail .media-wrap > .frame.gallery, .gal-nav { width: 100%; }
+  .gal-nav { margin-top: calc(-100% * 9 / 16); }
+  .detail .media-wrap > .frame.contain { width: 100%; }
+}
+
+/* pictures after a gallery: leave room for the page number under the gallery */
+.detail .media-wrap > .gal-nav + .frame { margin-top: 48px; }
+@media (max-width: 640px) { .detail .media-wrap > .gal-nav + .frame { margin-top: 20px; } }
+
+/* full-screen video that is cropped to 16:9 on its page (e.g. Up on the river): same 16:9 crop, as big as fits */
+.video-viewer video.crop-16x9 {
+  aspect-ratio: 16 / 9; object-fit: cover;
+  width: min(100%, calc((100vh - 2 * clamp(16px, 4vw, 48px)) * 16 / 9)); height: auto; max-height: none;
+}
+
+/* Every picture / video frame on a project page is the full column width (so a video and the photos under it
+   always line up exactly, on any screen size) */
+@media (min-width: 641px) {
+  .detail .media-wrap > .frame, .detail .media-wrap > .frame.stack, .detail .media-wrap > .frame.gallery, .gal-nav { width: 100% !important; }
+}
+
+/* video-over-image options (data.js): no outline around the video / photo at its own shape (not cropped to 16:9) */
+.detail .media-wrap > .frame.no-outline { border: 0; }
+.detail .media-wrap > .frame.stack.natural { aspect-ratio: auto !important; width: 100% !important; max-width: none; margin-inline: 0; }
+.detail .media-wrap > .frame.stack.natural img { position: static; display: block; width: 100%; height: auto; max-height: none; }
+
+/* video at its own shape (data.js videoNatural: true) — no empty black above / below a very wide video */
+.detail .media-wrap > .frame.natural-video { aspect-ratio: auto !important; background: none; }
+.detail .media-wrap > .frame.natural-video video { position: static; display: block; width: 100%; height: auto; object-fit: fill; }

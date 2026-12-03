@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawarisa Naphanuruk — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Noto+Sans+Thai:wght@300..600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; background: #fff; }
+  body {
+    font-family: "Mona Sans", "Noto Sans Thai", sans-serif; color: #111;
+    font-size: 8.6pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; padding: 16mm 15mm 13mm; display: flex; flex-direction: column; }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 7mm; border-bottom: 0.6pt solid #111; }
+  h1 { font-weight: 300; font-size: 30pt; letter-spacing: -0.02em; line-height: 1; }
+  .role { margin-top: 2.2mm; font-size: 10pt; font-weight: 400; color: #444; }
+  .contact { text-align: right; font-size: 8.4pt; line-height: 1.6; color: #333; }
+  .contact b { font-weight: 500; color: #111; }
+
+  .bio { margin: 6mm 0 7mm; font-size: 9.4pt; font-weight: 300; line-height: 1.55; max-width: 150mm; color: #222; }
+
+  .cols { flex: 1; display: grid; grid-template-columns: 58mm 1fr; gap: 10mm; }
+  section + section { margin-top: 6.5mm; }
+  h2 { font-size: 7.6pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #111;
+       padding-bottom: 1.8mm; margin-bottom: 3mm; border-bottom: 0.4pt solid #bbb; }
+
+  .item + .item { margin-top: 2.6mm; }
+  .yr { display: block; font-size: 7.4pt; color: #777; letter-spacing: 0.02em; }
+  .t { font-weight: 500; }
+  .r { color: #555; font-weight: 300; }
+
+  .skill + .skill { margin-top: 2.3mm; }
+  .skill .r { display: block; }
+
+  .lang .item { display: flex; justify-content: space-between; }
+
+  .exp-year { display: grid; grid-template-columns: 12mm 1fr; gap: 3mm; }
+  .exp-year + .exp-year { margin-top: 4mm; padding-top: 3.2mm; border-top: 0.4pt solid #e3e3e3; }
+  .exp-year > .y { font-weight: 600; font-size: 9pt; }
+  .exp-year .item + .item { margin-top: 2mm; }
+
+  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 6mm; }
+  .works .item + .item { margin-top: 0; }
+
+  footer { margin-top: 6mm; padding-top: 3mm; border-top: 0.4pt solid #bbb; display: flex; justify-content: space-between; font-size: 7.4pt; color: #888; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Pawarisa Naphanuruk</h1>
+      <p class="role">Multidisciplinary Designer — Bangkok, Thailand</p>
+    </div>
+    <div class="contact">
+      <b>Email</b> pawarisa6125@gmail.com<br>
+      <b>Instagram</b> @piscesofcai
+    </div>
+  </header>
+
+  <p class="bio">
+    Pawarisa Naphanuruk is a multidisciplinary designer who primarily explores moving images and 3D building
+    techniques to create diverse forms of visual motion. Inspired by her love of reading, her work explores a wide
+    range of subjects through different perspectives and interpretations, at times resulting in installation works
+    and collaborative projects across different disciplines.
+  </p>
+
+  <div class="cols">
+    <!-- LEFT -->
+    <div>
+      <section>
+        <h2>Education</h2>
+        <div class="item"><span class="yr">2024 – current</span><span class="t">Chulalongkorn University</span><br><span class="r">International BFA in Communication Design, Faculty of Architecture</span></div>
+        <div class="item"><span class="yr">2016 – 2024</span><span class="t">Ekamai International School</span></div>
+        <div class="item"><span class="yr">2013 – 2016</span><span class="t">Saint Joseph Convent School</span></div>
+      </section>
+
+      <section class="lang">
+        <h2>Language</h2>
+        <div class="item"><span class="t">English</span><span class="r">IELTS 7</span></div>
+        <div class="item"><span class="t">Thai</span><span class="r">Native</span></div>
+        <div class="item"><span class="t">Chinese</span><span class="r">HSK 4</span></div>
+      </section>
+
+      <section>
+        <h2>Skills &amp; Software</h2>
+        <div class="skill"><span class="t">Motion Graphics</span><span class="r">Adobe After Effects</span></div>
+        <div class="skill"><span class="t">3D Modeling &amp; Animation</span><span class="r">Blender</span></div>
+        <div class="skill"><span class="t">Photo Editing</span><span class="r">Adobe Photoshop, Adobe Lightroom</span></div>
+        <div class="skill"><span class="t">Moving Images Creation</span><span class="r">Adobe Premiere Pro, DaVinci Resolve, TouchDesigner, CapCut</span></div>
+        <div class="skill"><span class="t">Graphic Design &amp; Illustration</span><span class="r">Adobe Illustrator, Adobe InDesign, Procreate</span></div>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <section>
+        <h2>Experience</h2>
+        <div class="exp-year"><div class="y">2026</div><div>
+          <div class="item"><span class="t">Ruen Thai Magazine: เรือนไทยวัสดุ</span><br><span class="r">Part of Copywriting Team</span></div>
+          <div class="item"><span class="t">นฤมิตข้ามสมุทร (The Passage Upon the Sea)</span><br><span class="r">Part of Visual Developer Team</span></div>
+          <div class="item"><span class="t">Thephadsadin Stadium Extended Visual for Community</span><br><span class="r">Project Leader, Main Coordinator, and part of Visual Development Team</span></div>
+          <div class="item"><span class="t">Freshmen Night: Violette Wautier</span><br><span class="r">Visual &amp; Motion Designer</span></div>
+          <div class="item"><span class="t">Freshmen Night</span><br><span class="r">Motion Designer</span></div>
+          <div class="item"><span class="t">BKK Book District: Wang Burapha Book District Design Lab</span><br><span class="r">Designer &amp; Exhibitor</span></div>
+          <div class="item"><span class="t">Bio/Rama Exhibition</span><br><span class="r">Part of Design Team &amp; Exhibitor</span></div>
+          <div class="item"><span class="t">Graphic Unfolded Exhibition</span><br><span class="r">Part of Space Management Team &amp; Exhibitor</span></div>
+          <div class="item"><span class="t">Routes of Roots Exhibition</span><br><span class="r">Part of Graphic Design Team &amp; Exhibitor</span></div>
+        </div></div>
+        <div class="exp-year"><div class="y">2025</div><div>
+          <div class="item"><span class="t">Tapadkarnlakorn: Atlantis</span><br><span class="r">Part of Graphic Design Team</span></div>
+          <div class="item"><span class="t">2+1 The Untold Tales</span><br><span class="r">Part of Visual &amp; Graphic Design Team</span></div>
+          <div class="item"><span class="t">Arch First Date by Stu92</span><br><span class="r">Illustrator &amp; Graphic Designer</span></div>
+          <div class="item"><span class="t">Comm Ba-in Exhibition</span><br><span class="r">Exhibitor</span></div>
+        </div></div>
+        <div class="exp-year"><div class="y">2024</div><div>
+          <div class="item"><span class="t">Architecture Student Committee</span><br><span class="r">Part of Graphic Design Team</span></div>
+          <div class="item"><span class="t">คอมดีทะลุจอ Exhibition</span><br><span class="r">Project Leader &amp; Exhibitor</span></div>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <footer><span>Pawarisa Naphanuruk — Curriculum Vitae</span><span>pawarisa6125@gmail.com · instagram.com/piscesofcai</span></footer>
+</div>
+</body>
+</html>
