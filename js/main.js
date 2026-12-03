@@ -674,7 +674,10 @@ window.addEventListener("pageshow", () => {
    Only on devices with a mouse. */
 (function cursorNoise() {
   const canvas = document.querySelector(".cursor-noise");
-  if (!canvas || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  // mouse: the trail follows the cursor. Touch screens: it follows the finger (drag, or tap around the screen)
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const touch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+  if (!canvas || (!mouse && !touch)) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const WIDTH = 34;          // thickness of the pen stroke (px)
@@ -698,6 +701,7 @@ window.addEventListener("pageshow", () => {
   const img = tctx.createImageData(TILE, TILE);
 
   let tx = 0, ty = 0, x = 0, y = 0, active = false, running = false, dpr = 1;
+  let touching = false, released = false;   // finger on the screen / finger just lifted
   let points = [];           // trail of the pen: {x, y, life}
 
   function resize() {
@@ -723,6 +727,8 @@ window.addEventListener("pageshow", () => {
       y += (ty - y) * DELAY;
       const last = points[points.length - 1];
       if (!last || Math.hypot(x - last.x, y - last.y) > 1.5) points.push({ x, y, life: 1 });
+      // finger lifted: keep gliding to where it was, then stop (so a tap draws all the way to that spot)
+      if (released && Math.hypot(tx - x, ty - y) < 1) { active = false; released = false; }
     }
     points.forEach((p) => (p.life -= LIFE));
     points = points.filter((p) => p.life > 0);
@@ -782,7 +788,31 @@ window.addEventListener("pageshow", () => {
   });
   // leaving page 3 or scrolling away: stop drawing and let the trail fade out smoothly
   section.addEventListener("mouseleave", () => { active = false; });
-  window.addEventListener("scroll", () => { active = false; }, { passive: true });
+  window.addEventListener("scroll", () => { if (!touching && !released) active = false; }, { passive: true });
+
+  // Touch screens: the trail follows the finger. Dragging draws along the path; tapping around the
+  // screen makes the pen glide from the last spot to the new one. (Passive: scrolling still works.)
+  if (touch) {
+    const place = (t) => {
+      const r = section.getBoundingClientRect();
+      tx = t.clientX - r.left;
+      ty = t.clientY - r.top;
+    };
+    section.addEventListener("touchstart", (e) => {
+      place(e.touches[0]);
+      if (!points.length) {
+        // nothing on screen yet: start right here with a small mark, so even the first tap shows
+        x = tx; y = ty;
+        points = [{ x: tx - 7, y: ty + 2, life: 1 }, { x: tx, y: ty - 3, life: 1 }, { x: tx + 7, y: ty + 2, life: 1 }];
+      }
+      touching = true; released = false; active = true;
+      start();
+    }, { passive: true });
+    section.addEventListener("touchmove", (e) => { place(e.touches[0]); active = true; start(); }, { passive: true });
+    const lift = () => { touching = false; released = true; };
+    section.addEventListener("touchend", lift, { passive: true });
+    section.addEventListener("touchcancel", lift, { passive: true });
+  }
 
   window.addEventListener("resize", resize);
   resize();
