@@ -24,8 +24,10 @@
   /* Full screen height that also behaves on phones (address bar showing/hiding) */
   --screen: 100vh;
 }
-@supports (height: 100dvh) {
-  :root { --screen: 100dvh; }
+/* svh = the screen height with the address bar showing. Unlike dvh it never changes while you scroll,
+   so on phones (e.g. Samsung / Android) page 1 doesn't grow mid-slide and make the page jump / snap. */
+@supports (height: 100svh) {
+  :root { --screen: 100svh; }
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
