@@ -187,7 +187,7 @@
 
   // --- mouse / finger x → twist (mousein1 tx, -1 left … 1 right) ---------------
   // Mouse: anywhere on the page. Touch screens: a finger sliding left / right on this
-  // first screen (sliding up goes to Selected Works, see initHeroSwipe in main.js).
+  // first screen (sliding up / down just scrolls the page, see .hero touch-action in style.css).
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let targetX = 0, mouseX = 0, touched = false;
   const follow = (e) => {
@@ -216,9 +216,15 @@
 
   // --- loop: only while the first screen is on view ---------------------------
   let visible = true, running = false, last = 0, drawn = null;
+  const touchScreen = window.matchMedia("(hover: none)").matches;
+  let lastScroll = -1e9;
+  if (touchScreen) window.addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
   function frame(t) {
     running = false;
     if (!visible || document.hidden) return;
+    // phones: while the page is being scrolled, don't redraw the city (the screen is fading out anyway),
+    // so the phone can spend its effort on scrolling smoothly; it carries on as soon as scrolling stops
+    if (touchScreen && performance.now() - lastScroll < 120) { last = t; start(); return; }
     const dt = Math.min(0.1, (t - last) / 1000 || 0.016);
     last = t;
     // before any mouse movement (and on touch screens), drift slowly on its own

@@ -154,28 +154,8 @@ function initReveal() {
   els.forEach((el) => (el.closest(".carousel") ? ioOnce : io).observe(el));
 }
 
-/* Home page 1 on touch screens: slide left / right = twist the boxes (js/hero-boxes.js),
-   slide up = go down to the next section (the introduction text). */
-function initHeroSwipe() {
-  const hero = document.querySelector(".hero");
-  const next = hero && hero.nextElementSibling;
-  if (!hero || !next) return;
-  let startX = 0, startY = 0, tracking = false;
-  hero.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "touch") return;
-    tracking = true; startX = e.clientX; startY = e.clientY;
-  });
-  const end = (e) => {
-    if (!tracking) return;
-    tracking = false;
-    const dx = e.clientX - startX, dy = startY - e.clientY;   // dy > 0: finger moved up
-    if (dy > 40 && dy > Math.abs(dx)) {
-      window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
-    }
-  };
-  hero.addEventListener("pointerup", end);
-  hero.addEventListener("pointercancel", () => { tracking = false; });
-}
+/* Home page 1 on touch screens: slide left / right = twist the boxes (js/hero-boxes.js);
+   slide up / down = the page scrolls normally with the finger (style.css .hero touch-action: pan-y). */
 
 /* Home page 1: the video + logo fade to black as you scroll down from it */
 function initHeroFade() {
@@ -583,7 +563,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initReveal();
   initHeroFade();
-  initHeroSwipe();
   initPageFade();
   fitPortraitVideos();
   initHoverVideos();
