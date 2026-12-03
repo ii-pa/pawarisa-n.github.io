@@ -25,8 +25,10 @@ function frameHTML(work, cls = "") {
     media = `<video src="${work.video}"${work.fill ? ' class="fill"' : ""} autoplay muted loop playsinline preload="metadata" aria-label="${work.title}"${
       vStyle ? ` style="${vStyle}"` : ""}></video>`;
   } else if (work.image) {
+    // data.js `zoom` (e.g. 1.2 = 20% closer) zooms the picture inside its frame, same as for videos
+    const iStyle = (work.zoom ? `transform: scale(${work.zoom});` : "") + (work.position ? `object-position: ${work.position};` : "");
     media = `<img src="${work.image}" alt="${work.title}" loading="lazy"${
-      work.position ? ` style="object-position: ${work.position}"` : ""}>`;
+      iStyle ? ` style="${iStyle}"` : ""}>`;
   }
   return `<div class="frame ${cls}">${media}</div>`;
 }

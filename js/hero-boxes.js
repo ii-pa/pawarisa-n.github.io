@@ -28,7 +28,7 @@
   canvas.setAttribute("aria-hidden", "true");
   let renderer;
   try {
-    // no antialias: the city is drawn into a texture first, so it would only cost time
+    // no antialias here: the city is drawn into a texture first, which is smoothed itself (see "target")
     renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
   } catch (e) {
     return;                                            // no WebGL: keep the video
@@ -100,7 +100,9 @@
 
   // From the front-left, a little above, looking into the city.
   // camera at the upper left of the city: ~28° down, ~15° from the left
-  const camera = new THREE.PerspectiveCamera(26, 16 / 9, 0.1, 100);
+  // near = 2 (not 0.1): the nearest box is ~8 away, and a near plane this close keeps the depth
+  // sharp enough that overlapping boxes don't flicker into a zigzag ("z-fighting") on their edges
+  const camera = new THREE.PerspectiveCamera(26, 16 / 9, 2, 100);
   camera.position.set(0.1, 12, 18.8);         // moved left (x 3.1 → 0.1)
   camera.lookAt(7.8, -2.75, -1);           // aim moved down by the same amount, so the angle stays the same
 
@@ -138,7 +140,15 @@
   function placeBoxes(mouseX) { uMouse.value = mouseX; }
 
   // --- post: multiple view tiles, grain, hard black / white levels -------------
-  const target = new THREE.WebGLRenderTarget(16, 16);
+  // Smooth edges (no zigzag "stairs" on the slanted box edges): the city is drawn into this
+  // picture with 4× multisampling where the browser supports it (WebGL2); otherwise the
+  // picture is drawn at 2× size and shrunk, which smooths the edges the same way.
+  const MSAA = renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget;
+  const SS = MSAA ? 1 : 2;                              // extra size for the fallback
+  const target = MSAA
+    ? new THREE.WebGLMultisampleRenderTarget(16, 16)
+    : new THREE.WebGLRenderTarget(16, 16);
+  if (MSAA) target.samples = 4;
   const post = new THREE.ShaderMaterial({
     uniforms: { tScene: { value: target.texture }, tiles: { value: 1 } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
@@ -165,7 +175,7 @@
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     const pr = renderer.getPixelRatio();
-    target.setSize(Math.round(w * pr), Math.round(h * pr));
+    target.setSize(Math.round(w * pr * SS), Math.round(h * pr * SS));
     camera.aspect = w / h;
     // wide screens: same view across; tall screens (phones): same height, sides cropped
     const vFov169 = 26, hFov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(vFov169) / 2) * (16 / 9));

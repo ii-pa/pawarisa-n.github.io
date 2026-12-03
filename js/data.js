@@ -147,6 +147,7 @@ const WORKS = [
     featured: true,
     selectedPage: "Casino_SelectedPage.html",   // its own page when opened from the home gallery
     image: "images/casino_final-web.jpg",   // web copy of casino_final.png
+    zoom: 1.2,                                    // first picture on the Casino page zoomed in 20%
     coverImage: "images/casino_final-web.jpg",    // card cover: the casino picture
     coverVideo: "images/casino/roulette.mp4",     // plays on hover over the card
     // more videos under the picture (from the images/casino folder)
