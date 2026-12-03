@@ -1085,16 +1085,22 @@ html.page-leaving .page-cover { opacity: 1; }
 .gal-prev { right: calc(100% + 6px); }   /* 6px gap between arrow box and frame, both sides */
 .gal-next { left: calc(100% + 6px); }
 .gal-btn:hover, .gal-btn:focus-visible { color: var(--ink); }
-/* phones: the frame reaches the screen edges, so the arrows sit just under it instead */
-@media (max-width: 640px) {
-  .gal-nav { position: static; width: auto; aspect-ratio: auto; margin-top: 0; display: flex; justify-content: space-between; align-items: center; padding: 4px var(--gutter) 0; }
-  .gal-btn { position: static; transform: none; }
-  .gal-count { position: static; transform: none; }
-}
 /* page number: under the frame, centred, plain text */
 .gal-count {
   position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
   font-size: var(--fs-xs); color: var(--muted); pointer-events: none; white-space: nowrap;
+}
+/* phones: same as on big screens, the ‹ › arrows sit beside the frame, level with its middle.
+   The frame is made a little narrower (a 28px strip each side) to leave room for them. */
+@media (max-width: 640px) {
+  .detail .media-wrap > .frame.gallery,
+  .detail .media-wrap > .gal-nav { width: calc(100% - 56px) !important; margin-inline: auto; }
+  .detail .media-wrap > .gal-nav { margin-top: calc((100% - 56px) * -9 / 16); }   /* lies exactly over the frame */
+  .gal-btn { width: 24px; height: 48px; font-size: 36px; line-height: 48px; }
+  .gal-prev { right: calc(100% + 2px); }
+  .gal-next { left: calc(100% + 2px); }
+  .gal-count { top: calc(100% + 8px); }
+  .detail .media-wrap:has(.gal-nav):not(:has(.gal-nav + .frame)) { padding-bottom: 28px; }   /* room for the page number */
 }
 
 /* image-stack / lead picture with contain: true → whole picture on black inside the 16:9 frame (not cropped) */
@@ -1120,7 +1126,7 @@ html.page-leaving .page-cover { opacity: 1; }
 
 /* pictures after a gallery: leave room for the page number under the gallery */
 .detail .media-wrap > .gal-nav + .frame { margin-top: 48px; }
-@media (max-width: 640px) { .detail .media-wrap > .gal-nav + .frame { margin-top: 20px; } }
+@media (max-width: 640px) { .detail .media-wrap > .gal-nav + .frame { margin-top: 40px; } }   /* room for the page number */
 
 /* full-screen video that is cropped to 16:9 on its page (e.g. Up on the river): same 16:9 crop, as big as fits */
 .video-viewer video.crop-16x9 {
