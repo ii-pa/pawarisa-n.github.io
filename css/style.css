@@ -612,19 +612,36 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; max-width: 1
   z-index: 0;
   pointer-events: none;
 }
-.statement > p { position: relative; z-index: 1; }
+.statement > p { position: relative; z-index: 2; }
 
-/* Soft, misty fades between page 2 → 3 → 4 (instead of hard lines),
-   in the same spirit as the video fading into black between page 1 and 2. */
-.carousel-section::after,
+/* Page 2 (introduction): top and bottom edges fade into black, exactly like the
+   bottom of page 1 (same gradient, same 20% height), so it joins page 1 and
+   Selected Works with no line. The text stays above the fades. */
+.statement::before,
 .statement::after {
+  content: ""; position: absolute; left: 0; right: 0; z-index: 1;
+  height: 20%;
+  pointer-events: none;
+}
+.statement::before {
+  top: 0;
+  background: linear-gradient(to top,
+    rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.9) 80%, #000 100%);
+}
+.statement::after {
+  bottom: 0;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.9) 80%, #000 100%);
+}
+
+/* Soft, misty fades between page 3 → 4 (instead of hard lines). */
+.carousel-section::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0;
   height: 90px;
   background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 100%);
   pointer-events: none;
   z-index: 0;
 }
-.statement::before,
 .about-wrap::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0;
   height: 90px;
@@ -751,7 +768,7 @@ html.page-leaving .page-cover { opacity: 1; }
    ========================================================= */
 @media (max-width: 640px) {
   /* Gallery: smaller gaps above / below on a phone screen */
-  .carousel-sticky { padding: 150px 0 64px; min-height: 0; }   /* room for "Drag to explore" below the top bar */
+  .carousel-sticky { padding: 150px 0 64px; min-height: 0; }   /* room for "Slide to explore" below the top bar */
 
   /* About + CV: readable sizes on a phone (desktop shrinks these to fit columns) */
   .about { padding: 72px var(--gutter); gap: 40px; line-height: 1.6; }

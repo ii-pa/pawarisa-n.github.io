@@ -222,7 +222,7 @@ function initDragGallery(section, track) {
   let lastX = 0, lastT = 0, velocity = 0, glide = 0;
 
   function placeHint() {
-    // "Drag to explore" sits in the gap above the gallery (10% below its middle)
+    // "Slide to explore" sits in the gap above the gallery (10% below its middle)
     if (hint) hint.style.top = `${track.offsetTop * 0.55}px`;
   }
 
