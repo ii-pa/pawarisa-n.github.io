@@ -484,6 +484,12 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; max-width: 1
 /* words kept on one line in a project title (data.js titleHtml); phones let them wrap so they fit */
 .detail h1 .keep-line { white-space: nowrap; }
 @media (max-width: 640px) { .detail h1 .keep-line { white-space: normal; } }
+/* narrow phones (e.g. Samsung Galaxy, 360px wide): a long last line may drop the year onto the next line,
+   instead of pushing the page wider than the screen */
+@media (max-width: 400px) {
+  .detail h1 .title-end { white-space: normal; }
+  .detail h1 { overflow-wrap: break-word; font-size: min(var(--fs-xl), 11.1vw); }   /* 40px at 360px wide, a touch smaller below (e.g. Galaxy Z Fold cover screen) */
+}
 .detail h1 sup {
   font-size: var(--fs-xs); color: var(--muted); font-weight: 400;
   vertical-align: top;
@@ -634,14 +640,18 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; max-width: 1
     rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.9) 80%, #000 100%);
 }
 
-/* Soft, misty fades between page 3 → 4 (instead of hard lines). */
+/* Page 3 (Selected Works), bottom: a soft grey glow under the cards that fades down into black,
+   like the bottom of page 1, so it ends in pure black with no line. It only fills the empty space
+   under the cards (same height as .carousel-sticky's bottom padding), so card titles stay clear. */
 .carousel-section::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-  height: 90px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 100%);
+  height: 175px;
+  background: linear-gradient(to bottom,
+    rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 35%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0) 100%);
   pointer-events: none;
   z-index: 0;
 }
+@media (max-width: 640px) { .carousel-section::after { height: 81px; } }
 .about-wrap::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0;
   height: 90px;

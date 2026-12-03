@@ -613,13 +613,37 @@ function initTapLook() {
   }, true);
   // cards: caught on their gallery (after its drag check, so dragging never opens a project,
   // and before the page fade-out code)
+  // Like hovering with a mouse: the FIRST tap on a card plays its video (the still fades to the video);
+  // a SECOND tap on the same card opens the project. Tapping another card or anywhere else stops it.
+  const stopPreviews = (except) => document.querySelectorAll(".card-previewing").forEach((c) => {
+    if (c === except) return;
+    c.classList.remove("card-previewing");
+    const v = c.querySelector("video.hover-video.over-still");
+    if (v) { v.pause(); v.classList.remove("playing"); }
+  });
   document.querySelectorAll("#carousel, #work-groups").forEach((box) =>
     box.addEventListener("click", (e) => {
       if (e.defaultPrevented || e.button !== 0) return;
       const a = e.target.closest && e.target.closest(CARDS);
-      if (a) hold(e, a);
+      if (!a) return;
+      const v = a.querySelector("video.hover-video.over-still");   // cards without a still already play by themselves
+      if (v && !a.classList.contains("card-previewing") && !a.dataset.tapGo) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        stopPreviews(a);
+        a.classList.add("card-previewing");
+        if (v.dataset.src && !v.src) v.src = v.dataset.src;
+        v.play().then(() => v.classList.add("playing")).catch(() => {});
+        return;
+      }
+      hold(e, a);
     })
   );
+  document.addEventListener("click", (e) => {
+    if (!(e.target.closest && e.target.closest(CARDS))) stopPreviews(null);
+  });
+  // leaving and coming back with the browser's Back button: no video left playing
+  window.addEventListener("pageshow", () => stopPreviews(null));
   // coming back with the browser's Back button: no link stays italic
   window.addEventListener("pageshow", () => document.querySelectorAll(".tapped").forEach((el) => el.classList.remove("tapped")));
 }
