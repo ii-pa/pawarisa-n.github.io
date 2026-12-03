@@ -146,8 +146,8 @@ const WORKS = [
     category: "moving-image",
     featured: true,
     selectedPage: "Casino_SelectedPage.html",   // its own page when opened from the home gallery
-    image: "images/casino-web.jpg",   // web copy of casino.png
-    coverImage: "images/casino-web.jpg",          // card cover: the casino picture
+    image: "images/casino_final-web.jpg",   // web copy of casino_final.png
+    coverImage: "images/casino_final-web.jpg",    // card cover: the casino picture
     coverVideo: "images/casino/roulette.mp4",     // plays on hover over the card
     // more videos under the picture (from the images/casino folder)
     more: [
