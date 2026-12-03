@@ -1,0 +1,88 @@
+# Mac junk files
+._*
+.DS_Store
+
+# Claude Code settings (only for this computer)
+.claude/
+
+# CV: only the PDF goes online
+/cv/*
+!/cv/Pawarisa-Naphanuruk-CV.pdf
+
+# images: only the files the website uses go online (originals stay on this drive).
+# Add a new picture/video to the site? Add a line for it here: !/images/file-name.jpg
+/images/*
+!/images/casino/
+/images/casino/*
+!/images/Assignment 02.6.toe
+!/images/Ink_31_Assignment2-web.mp4
+!/images/Pawarisa Naphanuruk_A3_turntable0001-0250 (1).mp4
+!/images/about-photo-web.jpg
+!/images/alphabet-jpg-04-web.jpg
+!/images/alphabet-jpg-05-web.jpg
+!/images/bitter-cover.jpg
+!/images/burn-and-begin-cover.jpg
+!/images/casino-web.jpg
+!/images/casino/motionblur_desk.mp4
+!/images/casino/roulette.mp4
+!/images/chinese-web.jpg
+!/images/even-1080-web.mp4
+!/images/even-cover-web.mp4
+!/images/final_storytelling.mp4
+!/images/freshmen-stage-web.jpg
+!/images/h.624 version.mp4
+!/images/heartbeat-photos-web.jpg
+!/images/heartbeat-s4-web.jpg
+!/images/heartbeat-stage-bright-web.jpg
+!/images/heartbeat-web.mp4
+!/images/idle-web.mp4
+!/images/insideout-5-web.jpg
+!/images/insideout-s1-web.jpg
+!/images/insideout-s2-web.jpg
+!/images/insideout-s3-web.jpg
+!/images/interactive.mp4
+!/images/kudichin-1-web.jpg
+!/images/kudichin-2-5-web.jpg
+!/images/kudichin-2-web.jpg
+!/images/kudichin-3-web.jpg
+!/images/kudichin-jpg-01-web.jpg
+!/images/kudichin-jpg-02-web.jpg
+!/images/kudichin-postermockup-bright-web.jpg
+!/images/logo.png
+!/images/ruamsarn-1-web.jpg
+!/images/ruamsarn-2-web.jpg
+!/images/ruamsarn-3-web.jpg
+!/images/ruamsarn-dsc5229-bright-web.jpg
+!/images/ruamsarn-p1011512-web.jpg
+!/images/ruamsarn-test2-web.jpg
+!/images/sanamthep-01-web.jpg
+!/images/sanamthep-02-web.jpg
+!/images/sanamthep-03-web.jpg
+!/images/sanamthep-04-web.jpg
+!/images/sanamthep-05-web.jpg
+!/images/sanamthep-06-web.jpg
+!/images/sanamthep-07-web.jpg
+!/images/sanamthep-08-web.jpg
+!/images/sanamthep-09-web.jpg
+!/images/sanamthep-10-web.jpg
+!/images/sanamthep-11-web.jpg
+!/images/sanamthep-12-web.jpg
+!/images/sanamthep-13-web.jpg
+!/images/sanamthep-14-web.jpg
+!/images/sanamthep-mockup-web.jpg
+!/images/shift-t-cover.jpg
+!/images/uncover-20263077-web.jpg
+!/images/uncover-20263078-web.jpg
+!/images/uncover-20263080-web.jpg
+!/images/uncover-public-web.jpg
+!/images/uncover-publication-web.jpg
+!/images/up-on-the-river-cover.mp4
+!/images/up-on-the-river.mp4
+!/images/upriver-3-web.jpg
+!/images/upriver-4-web.jpg
+!/images/upriver-5-web.jpg
+!/images/video cover.png
+!/images/yuan-cover.jpg
+!/images/yuck-cover-web.mp4
+!/images/yuck-cover.jpg
+!/images/yuck-web.mp4
